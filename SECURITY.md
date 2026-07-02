@@ -30,6 +30,12 @@ Out-of-bounds read in lighting_command_decode (full APDU size passed to nested t
 Patched versions: 1.5.1
 Pull Request: [#1412](https://github.com/bacnet-stack/bacnet-stack/pull/1412).
 
+[CVE-2026-52790](https://www.cve.org/CVERecord?id=CVE-2026-52790) -
+bacnet_device.c stack-use-after-return in writable Device string properties
+[GHSA-jr7p-rm2x-739x](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-jr7p-rm2x-739x).
+Patched versions: 1.5.1
+Pull Request: [#1375](https://github.com/bacnet-stack/bacnet-stack/pull/1375).
+
 [CVE-2026-45341](https://www.cve.org/CVERecord?id=CVE-2026-45341) -
 WriteProperty to Structured View subordinate-list causes NULL pointer dereference
 [GHSA-fv2r-c2m2-7qhh](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-fv2r-c2m2-7qhh)
