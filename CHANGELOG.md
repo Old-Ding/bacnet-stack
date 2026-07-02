@@ -51,7 +51,8 @@ The git repositories are hosted at the following sites:
 * Secured AtomicReadFile and AtomicWriteFile callbacks into bacfile.c
   by adding null checks and fixing out-of-bounds read/write.(#1344)
 * Secured WriteProperty to Structured View subordinate-list that caused a NULL
-  pointer dereference in bacnet_device_object_reference_decode(). (#1321)
+  pointer dereference in bacnet_device_object_reference_decode().
+  (CVE-2026-45341, GHSA-fv2r-c2m2-7qhh) (#1321)
 * Secured AtomicReadFile handler by implementing bounds checks for
   RecordCount stack based out-of-bounds write. (#1340)
 
