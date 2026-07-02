@@ -19,6 +19,11 @@ The git repositories are hosted at the following sites:
 
 * Secured lighting_command_decode out-of-bounds read, and enforce the
   FADE_TO and RAMP_TO required levels. (#1412)
+* Secured apps/router-mstp and apps/router-ipv6 routing by introducing
+  routed_npdu_apdu_encode() with explicit oversized-PDU drop checks. (#1392)
+* Secured xy_color_decode() by adjusting apdu_size calculation to prevent
+  out-of-bounds read, and secured network control handler offset calculation
+  in router applications to prevent buffer overrun. (#1386, #1387)
 * Secured the basic device object which had a string use after free.
   Added character string buffer stndup and same/diff functions.
   Changed all the device object character string handling to use
