@@ -30,6 +30,11 @@ Out-of-bounds read in lighting_command_decode (full APDU size passed to nested t
 Patched versions: 1.5.1
 Pull Request: [#1412](https://github.com/bacnet-stack/bacnet-stack/pull/1412).
 
+Remote Global-Buffer-Overflow Read in readpropm via Malformed ReadPropertyMultiple-ACK
+[GHSA-3xxw-jfwm-rq9c](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-3xxw-jfwm-rq9c).
+Patched versions: 1.5.1
+Pull Request: [#1395](https://github.com/bacnet-stack/bacnet-stack/pull/1395).
+
 Remote global-buffer-overflow in apps/router-ipv6/main.c routed APDU forwarding path
 [GHSA-4p4w-m434-jrhj](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-4p4w-m434-jrhj).
 Patched versions: 1.5.1

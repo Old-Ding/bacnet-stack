@@ -19,6 +19,8 @@ The git repositories are hosted at the following sites:
 
 * Secured lighting_command_decode out-of-bounds read, and enforce the
   FADE_TO and RAMP_TO required levels. (#1412)
+* Secured rpm_ack_decode_service_request buffer overflow by validating data
+  length and remaining bytes. Added decoder-path unit tests. (#1395)
 * Secured apps/router-mstp and apps/router-ipv6 routing by introducing
   routed_npdu_apdu_encode() with explicit oversized-PDU drop checks. (#1392)
 * Secured xy_color_decode() by adjusting apdu_size calculation to prevent
