@@ -35,21 +35,6 @@ WriteProperty(File_Size) can bypass read-only protection and expose uninitialize
 Patched versions: 1.5.1
 Pull Request: [#1411](https://github.com/bacnet-stack/bacnet-stack/pull/1411).
 
-Replacing a RAMFS record with a shorter one via AtomicWriteFile(record-access) can trigger a heap out-of-bounds read
-[GHSA-cf8g-hp9m-9fvv](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-cf8g-hp9m-9fvv).
-Patched versions: 1.5.1
-Pull Request: [#1408](https://github.com/bacnet-stack/bacnet-stack/pull/1408).
-
-Consecutive AtomicWriteFile(record-access) appends can trigger a heap out-of-bounds read in the RAMFS file backend
-[GHSA-32jj-x86x-w98w](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-32jj-x86x-w98w).
-Patched versions: 1.5.1
-Pull Request: [#1408](https://github.com/bacnet-stack/bacnet-stack/pull/1408).
-
-Remote unauthenticated DoS in Life_Safety_Zone PROP_ZONE_MEMBERS WriteProperty parsing
-[GHSA-2c8x-f46r-8phh](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-2c8x-f46r-8phh).
-Patched versions: 1.5.1
-Pull Request: [#1410](https://github.com/bacnet-stack/bacnet-stack/pull/1410).
-
 [CVE-2026-52789](https://www.cve.org/CVERecord?id=CVE-2026-52789) -
 Denial of Service (Infinite Loop) in handler_read_property_multiple via malformed RPM requests.
 [GHSA-4rf9-4vgq-5gcw](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-4rf9-4vgq-5gcw).

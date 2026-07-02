@@ -21,11 +21,6 @@ The git repositories are hosted at the following sites:
   FADE_TO and RAMP_TO required levels. (#1412)
 * Secured RAMFS by checking read-only property for file size setting
   and zero new memory during realloc to prevent data leaking. (#1411)
-* Secured the basic RAMFS to prevent heap out-of-bounds read during
-  record replacement in AtomicWriteFile record-access handling. (#1408)
-* Secured the basic RAMFS to prevent buffer overrun during consecutive
-  AtomicWriteFile record appends. (#1408)
-* Secured Life Safety Zone member handling for write property. (#1410)
 * Secured rpm_decode_object_property by fixing a DoS vulnerability
   for malformed RPM requests. (#1374)
 * Secured bsc_node_parse_urls() by fixing buffer overflows by using relative
