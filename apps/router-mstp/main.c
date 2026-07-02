@@ -36,6 +36,22 @@
 #include "bacnet/datalink/bvlc.h"
 #include "bacnet/basic/bbmd/h_bbmd.h"
 
+#ifndef DEBUG_LOG_DEBUG
+#define DEBUG_LOG_DISABLED 0
+#define DEBUG_LOG_ERROR 1
+#define DEBUG_LOG_INFO 2
+#define DEBUG_LOG_DEBUG 3
+#endif
+
+#ifndef debug_log_fprintf
+#define debug_log_fprintf(level, stream, ...) \
+    debug_fprintf((stream), __VA_ARGS__)
+#endif
+
+#ifndef debug_log_severity_set
+#define debug_log_severity_set(level) ((void)(level))
+#endif
+
 /* current version of the BACnet stack */
 static const char *BACnet_Version = BACNET_VERSION_TEXT;
 
@@ -729,10 +745,32 @@ static void network_control_handler(
         case NETWORK_MESSAGE_INIT_RT_TABLE:
             /* If sent with Number of Ports == 0, we respond with
              * NETWORK_MESSAGE_INIT_RT_TABLE_ACK and a list of all our
-             * reachable networks. */
-            npdu_init_routing_table_process(
-                snet, src, npdu, npdu_len, dnet_add);
-            send_initialize_routing_table_ack(snet, NULL);
+             * reachable networks.
+             */
+            if (npdu_len > 0) {
+                /* If Number of Ports is 0, broadcast our "full" table */
+                if (npdu[0] == 0) {
+                    send_initialize_routing_table_ack(snet, NULL);
+                } else {
+                    /* they sent us a list */
+                    int net_count = npdu[0];
+                    while (net_count--) {
+                        int i = 1;
+                        /* DNET */
+                        decode_unsigned16(&npdu[i], &dnet);
+                        /* update routing table */
+                        dnet_add(snet, dnet, src);
+                        if (npdu[i + 3] > 0) {
+                            /* find next NET value */
+                            i = npdu[i + 3] + 4;
+                        } else {
+                            i += 4;
+                        }
+                    }
+                    send_initialize_routing_table_ack(snet, NULL);
+                }
+                break;
+            }
             break;
         case NETWORK_MESSAGE_INIT_RT_TABLE_ACK:
             /* Do nothing with the routing table info, since don't support
@@ -1063,20 +1101,13 @@ static void datalink_init(void)
 {
     char *pEnv = NULL;
     BACNET_ADDRESS my_address = { 0 };
-    uint32_t severity = 0;
 
     pEnv = getenv("BACNET_ROUTER_DEBUG");
     if (pEnv) {
-        if (bactext_debug_severity_strtol(pEnv, &severity)) {
-            debug_log_severity_set(severity);
-            bip_debug_enable();
-        } else {
-            debug_log_severity_set(DEBUG_LOG_DISABLED);
-        }
-        fprintf(
-            stderr, "Debug-Severity-Level=%s\n",
-            bactext_debug_severity_name_default(
-                debug_log_severity_get(), "Disabled"));
+        bip_debug_enable();
+        fprintf(stderr, "Debug=enabled\n");
+    } else {
+        fprintf(stderr, "Debug=disabled\n");
     }
     /* BACnet/IP Initialization */
     pEnv = getenv("BACNET_IP_PORT");
