@@ -30,28 +30,20 @@ Out-of-bounds read in lighting_command_decode (full APDU size passed to nested t
 Patched versions: 1.5.1
 Pull Request: [#1412](https://github.com/bacnet-stack/bacnet-stack/pull/1412).
 
-Remote global-buffer-overflow in apps/router-ipv6/main.c routed APDU forwarding path
-[GHSA-4p4w-m434-jrhj](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-4p4w-m434-jrhj).
+WriteProperty(File_Size) can bypass read-only protection and expose uninitialized RAMFS tail bytes through AtomicReadFile
+[GHSA-mwj7-2v5r-v934](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-mwj7-2v5r-v934).
 Patched versions: 1.5.1
-Pull Request: [#1392](https://github.com/bacnet-stack/bacnet-stack/pull/1392).
+Pull Request: [#1411](https://github.com/bacnet-stack/bacnet-stack/pull/1411).
 
-Pre-auth OOB read in xy_color_decode (BACnetXYColor) via WriteGroup/WriteProperty
-[GHSA-mmg6-p4pr-cj6h](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-mmg6-p4pr-cj6h).
+Replacing a RAMFS record with a shorter one via AtomicWriteFile(record-access) can trigger a heap out-of-bounds read
+[GHSA-cf8g-hp9m-9fvv](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-cf8g-hp9m-9fvv).
 Patched versions: 1.5.1
-Pull Request: [#1386](https://github.com/bacnet-stack/bacnet-stack/pull/1386),
-[#1387](https://github.com/bacnet-stack/bacnet-stack/pull/1387).
+Pull Request: [#1408](https://github.com/bacnet-stack/bacnet-stack/pull/1408).
 
-[CVE-2026-52790](https://www.cve.org/CVERecord?id=CVE-2026-52790) -
-bacnet_device.c stack-use-after-return in writable Device string properties
-[GHSA-jr7p-rm2x-739x](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-jr7p-rm2x-739x).
+Consecutive AtomicWriteFile(record-access) appends can trigger a heap out-of-bounds read in the RAMFS file backend
+[GHSA-32jj-x86x-w98w](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-32jj-x86x-w98w).
 Patched versions: 1.5.1
-Pull Request: [#1375](https://github.com/bacnet-stack/bacnet-stack/pull/1375).
-
-[CVE-2026-45341](https://www.cve.org/CVERecord?id=CVE-2026-45341) -
-WriteProperty to Structured View subordinate-list causes NULL pointer dereference
-[GHSA-fv2r-c2m2-7qhh](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-fv2r-c2m2-7qhh)
-Patched versions: 1.5.1
-Pull Request: [#1321](https://github.com/bacnet-stack/bacnet-stack/pull/1321).
+Pull Request: [#1408](https://github.com/bacnet-stack/bacnet-stack/pull/1408).
 
 [CVE-2026-52789](https://www.cve.org/CVERecord?id=CVE-2026-52789) -
 Denial of Service (Infinite Loop) in handler_read_property_multiple via malformed RPM requests.
